@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="neon_noir">
+  <title>EVELUST | Collagen Pumps — The Forever Woman</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100;200;300;400;500;600;700;800&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: hierarchy by lightness, darkest at the base */
+      --background: #0a0a12;
+      --surface-container-low: #111118;
+      --surface-container: #141422;
+      --surface-container-high: #1e1e30;
+
+      /* Text */
+      --on-surface: #e8e0f0;
+      --on-surface-variant: #a098b0;
+
+      /* Lines */
+      --outline: #5a5068;
+      --outline-variant: #302840;
+
+      /* Neon accents */
+      --primary: #ff2d78;
+      --on-primary: #1a0010;
+      --primary-container: #b3004e;
+      --on-primary-container: #ffe0ec;
+      --secondary: #00ffcc;
+      --tertiary: #ffe04a;
+      --error: #ff4444;
+      --on-error: #1a0000;
+
+      /* Data series, in order of use */
+      --data-1: #ff2d78;
+      --data-2: #00ffcc;
+      --data-3: #ffe04a;
+      --data-4: #b388ff;
+      --data-context: #6e6680;
+
+      /* Fonts */
+      --font-headline: 'Sora', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      /* Shape: barely softened, like machined panels */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --glow-text: 0 0 8px currentColor;
+      --glow-primary: 0 0 16px color-mix(in srgb, var(--primary) 40%, transparent);
+      --glow-secondary: 0 0 16px color-mix(in srgb, var(--secondary) 35%, transparent);
+      --glow-tertiary: 0 0 14px color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --neon-border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
+      --cyan-border: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
+      --cyan-border-lit: 1px solid color-mix(in srgb, var(--secondary) 55%, transparent);
+      --amber-border: 1px solid color-mix(in srgb, var(--tertiary) 38%, transparent);
+      --neon-inset: inset 0 0 12px color-mix(in srgb, var(--primary) 10%, transparent);
+      --cyan-inset: inset 0 0 12px color-mix(in srgb, var(--secondary) 10%, transparent);
+      --amber-inset: inset 0 0 12px color-mix(in srgb, var(--tertiary) 8%, transparent);
+      --glow-line: drop-shadow(0 0 4px currentColor);
+      --scanlines: repeating-linear-gradient(
+        to bottom,
+        transparent 0 3px,
+        color-mix(in srgb, var(--on-surface) 3%, transparent) 3px 4px
+      );
+
+      /* Shared tokens */
+      --positive: #00ffcc;
+      --warning: #ffe04a;
+      --focus: #00ffcc;
+
+      /* Type scale: Focused Tool */
+      --display-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      background-color: var(--background);
+      background-image: var(--scanlines);
+      color: var(--on-surface);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .hero-header {
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      margin: 0;
+    }
+
+    .hero-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .brand-accent {
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+
+    .tag-chip.is-pink {
+      border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+      color: var(--primary);
+    }
+
+    .tag-chip.is-cyan {
+      border-color: color-mix(in srgb, var(--secondary) 50%, transparent);
+      color: var(--secondary);
+    }
+
+    .tag-chip.is-amber {
+      border-color: color-mix(in srgb, var(--tertiary) 50%, transparent);
+      color: var(--tertiary);
+    }
+
+    /* Neon Panels */
+    .neon-panel {
+      background: var(--surface-container);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .neon-panel.is-cyan {
+      border: var(--cyan-border);
+      box-shadow: var(--cyan-inset);
+    }
+
+    .neon-panel.is-amber {
+      border: var(--amber-border);
+      box-shadow: var(--amber-inset);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .section-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Top Workspace Row: Summary + Audio */
+    .top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .metric-tile {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-value.is-cyan {
+      color: var(--secondary);
+    }
+
+    .metric-value.is-neutral {
+      color: var(--on-surface);
+      text-shadow: none;
+    }
+
+    .metric-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Overall Saturation Bar */
+    .master-bar-wrap {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+
+    .master-bar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .meter-track {
+      position: relative;
+      height: 10px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--secondary);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .meter-fill.is-primary {
+      background: var(--primary);
+      filter: var(--glow-line);
+    }
+
+    /* Action Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn-neon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border: var(--neon-border-lit);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-neon:hover:not(:disabled) {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      background: var(--surface-container-high);
+    }
+
+    .btn-neon:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-neon:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-neon.is-cyan {
+      color: var(--secondary);
+      border: var(--cyan-border-lit);
+    }
+
+    .btn-neon.is-cyan:hover:not(:disabled) {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .btn-neon.is-amber {
+      color: var(--tertiary);
+      border: var(--amber-border);
+    }
+
+    .btn-neon.is-amber:hover:not(:disabled) {
+      border-color: var(--tertiary);
+      box-shadow: var(--glow-tertiary);
+    }
+
+    .btn-neon.is-armed {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    /* Audio Card */
+    .audio-meta {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .audio-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .soundcloud-frame-box {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface-container-low);
+      margin-bottom: var(--space-md);
+    }
+
+    .soundcloud-iframe {
+      display: block;
+      width: 100%;
+      height: 166px;
+      border: 0;
+    }
+
+    .cue-sync-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .cue-timer-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .source-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0 0;
+      word-break: break-word;
+    }
+
+    /* Safety Notice */
+    .safety-panel {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border: var(--amber-border);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .safety-icon {
+      color: var(--tertiary);
+      flex-shrink: 0;
+      margin-top: var(--space-xs);
+    }
+
+    .safety-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .safety-copy {
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 72ch;
+    }
+
+    /* Interactive Face Map + Inspector */
+    .map-inspector-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .face-stage {
+      display: grid;
+      place-items: center;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .face-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+    }
+
+    .face-silhouette {
+      fill: var(--surface-container);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+    }
+
+    .face-guide {
+      fill: none;
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: 4 4;
+    }
+
+    .pump-zone {
+      cursor: pointer;
+      fill: color-mix(in srgb, var(--secondary) 12%, transparent);
+      stroke: var(--secondary);
+      stroke-width: 1.5;
+      transition: filter var(--dur-short) var(--ease-out),
+                  fill var(--dur-short) var(--ease-out),
+                  stroke var(--dur-short) var(--ease-out);
+    }
+
+    .pump-zone.is-pink {
+      fill: color-mix(in srgb, var(--primary) 14%, transparent);
+      stroke: var(--primary);
+    }
+
+    .pump-zone.is-amber {
+      fill: color-mix(in srgb, var(--tertiary) 14%, transparent);
+      stroke: var(--tertiary);
+    }
+
+    .pump-zone:hover,
+    .pump-zone:focus-visible {
+      filter: var(--glow-line);
+      stroke-width: 2.25;
+      outline: none;
+    }
+
+    .pump-zone.is-selected {
+      stroke-width: 2.5;
+      filter: var(--glow-line);
+    }
+
+    .pump-zone.is-pumping {
+      filter: brightness(1.6) drop-shadow(0 0 8px var(--secondary));
+    }
+
+    .zone-label {
+      font-family: var(--font-label);
+      font-size: 9.5px;
+      font-weight: 700;
+      fill: var(--on-surface);
+      pointer-events: none;
+      letter-spacing: 0.06em;
+    }
+
+    .zone-pct {
+      font-family: var(--font-label);
+      font-size: 8.5px;
+      fill: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    /* Zone Inspector */
+    .inspector-body {
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+
+    .inspector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .inspector-name {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .inspector-pct {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .inspector-desc {
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .zone-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .zone-chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .zone-chip-btn:hover {
+      border-color: var(--secondary);
+      color: var(--on-surface);
+    }
+
+    .zone-chip-btn.is-active {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    /* 3-Step Muscle Pump Sequence */
+    .steps-section {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .steps-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .step-card {
+      background: var(--surface-container);
+      border: var(--cyan-border);
+      box-shadow: var(--cyan-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+
+    .step-card:hover {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+      transform: translateY(-2px);
+    }
+
+    .step-card.is-active {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    .step-card.is-completed {
+      border-color: var(--tertiary);
+      box-shadow: var(--amber-inset);
+    }
+
+    .step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .step-number {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+    }
+
+    .step-card.is-completed .step-number {
+      color: var(--tertiary);
+    }
+
+    .step-state-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+    }
+
+    .step-card.is-completed .step-state-badge {
+      border-color: color-mix(in srgb, var(--tertiary) 55%, transparent);
+      color: var(--tertiary);
+    }
+
+    .step-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .step-desc {
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .step-targets {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .hold-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .hold-progress-track {
+      height: 4px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .hold-progress-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--primary);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform var(--dur-micro) linear;
+    }
+
+    /* Dashboard: Zone Meters & Create-Code Streamer */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .zone-meters-wrap {
+      container-type: inline-size;
+    }
+
+    .zone-meters {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    @container (min-width: 480px) {
+      .zone-meters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+    }
+
+    .zone-meter-btn {
+      display: grid;
+      gap: var(--space-xs);
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .zone-meter-btn:hover {
+      border-color: var(--secondary);
+      background: var(--surface-container-high);
+    }
+
+    .zone-meter-btn.is-selected {
+      border-color: var(--primary);
+    }
+
+    .zone-meter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .zone-meter-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+
+    .zone-meter-value {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Create-Code Streamer */
+    .streamer-panel {
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+
+    .streamer-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .code-stream {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      height: 300px;
+      overflow-y: auto;
+      color: var(--on-surface);
+    }
+
+    .code-line {
+      margin-bottom: var(--space-xs);
+      word-break: break-word;
+    }
+
+    .code-ts {
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    .code-cmd {
+      color: var(--secondary);
+    }
+
+    .code-status {
+      color: var(--tertiary);
+    }
+
+    .code-alert {
+      color: var(--primary);
+    }
+
+    .command-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .neon-input {
+      min-height: 44px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .neon-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    .inline-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.25em;
+      margin: 0;
+    }
+
+    .inline-feedback.is-error {
+      color: var(--error);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    .footer-brand {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .top-grid,
+      .map-inspector-grid,
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-lg);
+      }
+
+      .command-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header class="hero-header">
+      <p class="kicker">The Forever Woman Protocol</p>
+      <div class="hero-title-row">
+        <h1 class="brand-title">EVELUST <span class="brand-accent">Collagen Pumps</span></h1>
+      </div>
+      <p class="hero-lede">
+        Interactive somatic muscle-pump sequencer and 10-zone facial saturation console, paired with David Gomadza’s Brain Code audio track “Lift - Right - Arm - Up”.
+      </p>
+      <div class="telemetry-strip">
+        <span class="tag-chip is-cyan" id="status-protocol">Protocol: Ready</span>
+        <span class="tag-chip is-pink" id="status-zones">Saturated Zones: 0 / 10</span>
+        <span class="tag-chip is-amber" id="status-cycle">Cycle Step: 0 / 3</span>
+      </div>
+    </header>
+
+    <!-- TOP ROW: LIVE TELEMETRY SUMMARY + SOUNDCLOUD EMBED -->
+    <section class="top-grid" aria-label="Session Telemetry and Brain Code Audio">
+      <div class="neon-panel">
+        <h2 class="section-heading">Session Saturation Overview</h2>
+        <p class="section-sub">Live protocol telemetry</p>
+
+        <div class="metrics-grid">
+          <div class="metric-tile">
+            <span class="metric-label">Overall Saturation</span>
+            <span class="metric-value" id="total-saturation">0%</span>
+            <span class="metric-caption">Mean across 10 facial &amp; neck zones</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Pump Inputs</span>
+            <span class="metric-value is-cyan" id="total-pumps">0</span>
+            <span class="metric-caption">Direct zone &amp; step activations</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Full Cycles</span>
+            <span class="metric-value is-neutral" id="total-cycles">0</span>
+            <span class="metric-caption">Completed 3-step sequences</span>
+          </div>
+        </div>
+
+        <div class="master-bar-wrap">
+          <div class="master-bar-header">
+            <span>Reserve Distribution Progress</span>
+            <span id="master-bar-label">0% / 100%</span>
+          </div>
+          <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="master-progressbar">
+            <div class="meter-fill is-primary" id="master-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-neon is-cyan" id="btn-run-cycle" onclick="runFullCycle()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            Run 3-Step Cycle
+          </button>
+          <button type="button" class="btn-neon is-amber" onclick="exportSessionLog()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Export Log
+          </button>
+          <button type="button" class="btn-neon" id="btn-reset" onclick="handleResetClick(this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span id="btn-reset-label">Reset Collagen Pumps</span>
+          </button>
+        </div>
+        <p class="inline-feedback" id="session-feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="neon-panel is-cyan">
+        <h2 class="section-heading">Brain Code Audio Sync</h2>
+        <p class="section-sub">SoundCloud track integration</p>
+
+        <div class="audio-meta">
+          <strong>Lift - Right - Arm - Up — David Gomadza</strong>
+          <div class="audio-meta-tags">
+            <span class="tag-chip is-cyan">Duration: 0:32</span>
+            <span class="tag-chip">Apr 1, 2023</span>
+            <span class="tag-chip is-pink"># Brain Decoding</span>
+          </div>
+        </div>
+
+        <div class="soundcloud-frame-box">
+          <iframe
+            class="soundcloud-iframe"
+            title="SoundCloud Player: Lift - Right - Arm - Up by David Gomadza"
+            allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A//m.soundcloud.com/david-gomadza/lift-right-arm-up%3Fin%3Ddavid-gomadza%252Fsets%252Fbrain-code-decoding-the-brain&color=%23ff2d78&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false">
+          </iframe>
+        </div>
+
+        <div class="cue-sync-bar">
+          <button type="button" class="btn-neon is-cyan" id="btn-cue-timer" onclick="toggleCueTimer()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="btn-cue-timer-label">Start 32s Pacing Cue</span>
+          </button>
+          <span class="cue-timer-readout" id="cue-timer-readout">SYNC TIMER: 00:32 READY</span>
+        </div>
+
+        <p class="source-note">
+          Playlist: BRAIN CODE. DECODING THE BRAIN. Brain language Construction in Progress. (m.soundcloud.com/david-gomadza/lift-right-arm-up)
+        </p>
+      </div>
+    </section>
+
+    <!-- SAFETY BANNER -->
+    <aside class="safety-panel" aria-label="Protocol Safety Guidance">
+      <svg class="safety-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+      <div>
+        <h2 class="safety-title">Gentle Movement &amp; Safety Notice</h2>
+        <p class="safety-copy">
+          Perform the tip-toe lift, heel grounding, and gentle neck tension smoothly without straining your calves, jaw, or cervical spine. Breathe steadily during Step 03 and pause immediately if you feel dizzy or uncomfortable.
+        </p>
+      </div>
+    </aside>
+
+    <!-- INTERACTIVE FACIAL PUMP ZONES + ZONE INSPECTOR -->
+    <section class="map-inspector-grid" aria-label="Interactive Facial Pump Map and Zone Inspector">
+      <div class="neon-panel">
+        <h2 class="section-heading">Facial &amp; Neck Pump Map</h2>
+        <p class="section-sub">Click or press Enter on any of the 10 target zones</p>
+
+        <div class="face-stage">
+          <svg class="face-svg" viewBox="0 0 300 410" role="img" aria-label="Interactive facial and neck collagen pump diagram with 10 clickable zones">
+            <!-- Head and neck anatomical contour -->
+            <path class="face-silhouette" d="M 150 28 C 92 28 52 75 52 145 C 52 215 72 286 112 316 L 112 385 L 188 385 L 188 316 C 228 286 248 215 248 145 C 248 75 208 28 150 28 Z" />
+            <line class="face-guide" x1="150" y1="36" x2="150" y2="380" />
+            <path class="face-guide" d="M 134 218 Q 150 226 166 218" />
+            <path class="face-guide" d="M 122 262 Q 150 274 178 262" />
+
+            <!-- Forehead -->
+            <ellipse class="pump-zone is-selected" id="zone-forehead" cx="150" cy="88" rx="76" ry="32"
+              role="button" tabindex="0" aria-label="Pump Forehead zone"
+              onclick="pumpZone('forehead')" onkeydown="handleZoneKey(event, 'forehead')" />
+            <text class="zone-label" x="150" y="85" text-anchor="middle">FOREHEAD</text>
+            <text class="zone-pct" id="svg-pct-forehead" x="150" y="99" text-anchor="middle">0%</text>
+
+            <!-- Left Eye -->
+            <ellipse class="pump-zone is-pink" id="zone-leye" cx="102" cy="146" rx="34" ry="18"
+              role="button" tabindex="0" aria-label="Pump Left Eye zone"
+              onclick="pumpZone('leye')" onkeydown="handleZoneKey(event, 'leye')" />
+            <text class="zone-label" x="102" y="144" text-anchor="middle">L EYE</text>
+            <text class="zone-pct" id="svg-pct-leye" x="102" y="157" text-anchor="middle">0%</text>
+
+            <!-- Right Eye -->
+            <ellipse class="pump-zone is-pink" id="zone-reye" cx="198" cy="146" rx="34" ry="18"
+              role="button" tabindex="0" aria-label="Pump Right Eye zone"
+              onclick="pumpZone('reye')" onkeydown="handleZoneKey(event, 'reye')" />
+            <text class="zone-label" x="198" y="144" text-anchor="middle">R EYE</text>
+            <text class="zone-pct" id="svg-pct-reye" x="198" y="157" text-anchor="middle">0%</text>
+
+            <!-- Panda Left -->
+            <ellipse class="pump-zone is-amber" id="zone-lpanda" cx="102" cy="180" rx="30" ry="14"
+              role="button" tabindex="0" aria-label="Pump Panda Left under-eye zone"
+              onclick="pumpZone('lpanda')" onkeydown="handleZoneKey(event, 'lpanda')" />
+            <text class="zone-label" x="102" y="183" text-anchor="middle">PANDA L</text>
+
+            <!-- Panda Right -->
+            <ellipse class="pump-zone is-amber" id="zone-rpanda" cx="198" cy="180" rx="30" ry="14"
+              role="button" tabindex="0" aria-label="Pump Panda Right under-eye zone"
+              onclick="pumpZone('rpanda')" onkeydown="handleZoneKey(event, 'rpanda')" />
+            <text class="zone-label" x="198" y="183" text-anchor="middle">PANDA R</text>
+
+            <!-- Left Cheek -->
+            <ellipse class="pump-zone" id="zone-lcheek" cx="84" cy="232" rx="36" ry="32"
+              role="button" tabindex="0" aria-label="Pump Left Cheek zone"
+              onclick="pumpZone('lcheek')" onkeydown="handleZoneKey(event, 'lcheek')" />
+            <text class="zone-label" x="84" y="229" text-anchor="middle">L CHEEK</text>
+            <text class="zone-pct" id="svg-pct-lcheek" x="84" y="243" text-anchor="middle">0%</text>
+
+            <!-- Right Cheek -->
+            <ellipse class="pump-zone" id="zone-rcheek" cx="216" cy="232" rx="36" ry="32"
+              role="button" tabindex="0" aria-label="Pump Right Cheek zone"
+              onclick="pumpZone('rcheek')" onkeydown="handleZoneKey(event, 'rcheek')" />
+            <text class="zone-label" x="216" y="229" text-anchor="middle">R CHEEK</text>
+            <text class="zone-pct" id="svg-pct-rcheek" x="216" y="243" text-anchor="middle">0%</text>
+
+            <!-- Jaw Left -->
+            <path class="pump-zone is-amber" id="zone-ljaw" d="M 62 278 Q 82 308 114 318 L 106 328 Q 70 316 54 284 Z"
+              role="button" tabindex="0" aria-label="Pump Left Jaw zone"
+              onclick="pumpZone('ljaw')" onkeydown="handleZoneKey(event, 'ljaw')" />
+            <text class="zone-label" x="68" y="308" text-anchor="middle">JAW L</text>
+
+            <!-- Jaw Right -->
+            <path class="pump-zone is-amber" id="zone-rjaw" d="M 238 278 Q 218 308 186 318 L 194 328 Q 230 316 246 284 Z"
+              role="button" tabindex="0" aria-label="Pump Right Jaw zone"
+              onclick="pumpZone('rjaw')" onkeydown="handleZoneKey(event, 'rjaw')" />
+            <text class="zone-label" x="232" y="308" text-anchor="middle">JAW R</text>
+
+            <!-- Neck -->
+            <rect class="pump-zone is-pink" id="zone-neck" x="118" y="324" width="64" height="58" rx="4"
+              role="button" tabindex="0" aria-label="Pump Neck zone"
+              onclick="pumpZone('neck')" onkeydown="handleZoneKey(event, 'neck')" />
+            <text class="zone-label" x="150" y="350" text-anchor="middle">NECK</text>
+            <text class="zone-pct" id="svg-pct-neck" x="150" y="364" text-anchor="middle">0%</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="neon-panel is-cyan inspector-body">
+        <div>
+          <h2 class="section-heading">Active Zone Inspector</h2>
+          <p class="section-sub">Target readout &amp; direct routing</p>
+        </div>
+
+        <div class="inspector-header">
+          <h3 class="inspector-name" id="inspector-name">Forehead</h3>
+          <span class="inspector-pct" id="inspector-pct">0%</span>
+        </div>
+
+        <div class="meter-track">
+          <div class="meter-fill" id="inspector-bar"></div>
+        </div>
+
+        <p class="inspector-desc" id="inspector-desc">
+          Upper cranial reserve zone. Receives initial lift tension from Step 01 and final distribution during Step 03.
+        </p>
+
+        <div class="btn-row">
+          <button type="button" class="btn-neon" onclick="pumpSelectedZone()">
+            Pump Selected (+15%)
+          </button>
+          <button type="button" class="btn-neon is-cyan" onclick="boostAllZones()">
+            Distribute All (+10%)
+          </button>
+        </div>
+
+        <div>
+          <p class="section-sub">Quick-select target zone</p>
+          <div class="zone-chips" id="zone-chips">
+            <button type="button" class="zone-chip-btn is-active" id="chip-forehead" onclick="selectZone('forehead')">Forehead</button>
+            <button type="button" class="zone-chip-btn" id="chip-leye" onclick="selectZone('leye')">L Eye</button>
+            <button type="button" class="zone-chip-btn" id="chip-reye" onclick="selectZone('reye')">R Eye</button>
+            <button type="button" class="zone-chip-btn" id="chip-lpanda" onclick="selectZone('lpanda')">Panda L</button>
+            <button type="button" class="zone-chip-btn" id="chip-rpanda" onclick="selectZone('rpanda')">Panda R</button>
+            <button type="button" class="zone-chip-btn" id="chip-lcheek" onclick="selectZone('lcheek')">L Cheek</button>
+            <button type="button" class="zone-chip-btn" id="chip-rcheek" onclick="selectZone('rcheek')">R Cheek</button>
+            <button type="button" class="zone-chip-btn" id="chip-ljaw" onclick="selectZone('ljaw')">Jaw L</button>
+            <button type="button" class="zone-chip-btn" id="chip-rjaw" onclick="selectZone('rjaw')">Jaw R</button>
+            <button type="button" class="zone-chip-btn" id="chip-neck" onclick="selectZone('neck')">Neck</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-STEP MUSCLE PUMP SEQUENCE -->
+    <section class="steps-section" aria-label="3-Step Muscle Pump Sequence">
+      <div class="steps-header">
+        <div>
+          <h2 class="section-heading">3-Step Muscle Pump Sequence</h2>
+          <p class="section-sub">Click or press and hold each step in order to distribute collagen reserves</p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card" id="step-card-1">
+          <div>
+            <div class="step-top">
+              <span class="step-number">01</span>
+              <span class="step-state-badge" id="step-badge-1">Standby</span>
+            </div>
+            <h3 class="step-title">Lift &amp; Elongate</h3>
+            <p class="step-desc">
+              Stand on tip toes with heels lifted up. Slightly lift the chin and head up. Feel the stretch from calves to neck.
+            </p>
+          </div>
+          <div class="hold-wrap">
+            <p class="step-targets">Routes: Neck, Jaw L/R, Forehead</p>
+            <div class="hold-progress-track" aria-hidden="true">
+              <div class="hold-progress-fill" id="hold-fill-1"></div>
+            </div>
+            <button
+              type="button"
+              class="btn-neon is-cyan"
+              id="btn-step-1"
+              onpointerdown="startHold(1)"
+              onpointerup="endHold(1)"
+              onpointerleave="cancelHold(1)"
+              onclick="triggerPump(1)">
+              Hold to Pump
+            </button>
+          </div>
+        </article>
+
+        <article class="step-card" id="step-card-2">
+          <div>
+            <div class="step-top">
+              <span class="step-number">02</span>
+              <span class="step-state-badge" id="step-badge-2">Standby</span>
+            </div>
+            <h3 class="step-title">Ground &amp; Tense</h3>
+            <p class="step-desc">
+              Lower heels to touch the ground. Lower shoulders without moving the head. Gently tense the neck muscles.
+            </p>
+          </div>
+          <div class="hold-wrap">
+            <p class="step-targets">Routes: Neck, Jaw L/R, Cheeks L/R</p>
+            <div class="hold-progress-track" aria-hidden="true">
+              <div class="hold-progress-fill" id="hold-fill-2"></div>
+            </div>
+            <button
+              type="button"
+              class="btn-neon is-cyan"
+              id="btn-step-2"
+              onpointerdown="startHold(2)"
+              onpointerup="endHold(2)"
+              onpointerleave="cancelHold(2)"
+              onclick="triggerPump(2)">
+              Hold to Pump
+            </button>
+          </div>
+        </article>
+
+        <article class="step-card" id="step-card-3">
+          <div>
+            <div class="step-top">
+              <span class="step-number">03</span>
+              <span class="step-state-badge" id="step-badge-3">Standby</span>
+            </div>
+            <h3 class="step-title">Relax &amp; Absorb</h3>
+            <p class="step-desc">
+              Release all tension. Breathe deeply. Allow collagen utilities to distribute to face and body reserves.
+            </p>
+          </div>
+          <div class="hold-wrap">
+            <p class="step-targets">Routes: Eyes, Panda L/R, Cheeks, Forehead</p>
+            <div class="hold-progress-track" aria-hidden="true">
+              <div class="hold-progress-fill" id="hold-fill-3"></div>
+            </div>
+            <button
+              type="button"
+              class="btn-neon is-cyan"
+              id="btn-step-3"
+              onpointerdown="startHold(3)"
+              onpointerup="endHold(3)"
+              onpointerleave="cancelHold(3)"
+              onclick="triggerPump(3)">
+              Hold to Pump
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DASHBOARD: ZONE SATURATION METERS & CREATE-CODE STREAMER -->
+    <section class="dashboard-grid" aria-label="Zone Saturation Meters and Create-Code Streamer">
+      <div class="neon-panel zone-meters-wrap">
+        <h2 class="section-heading">Zone Saturation Meters</h2>
+        <p class="section-sub">Click any meter row to focus and pump (+15%)</p>
+
+        <div class="zone-meters" id="zone-meters-list">
+          <button type="button" class="zone-meter-btn is-selected" id="meter-row-forehead" onclick="pumpZone('forehead')">
+            <div class="zone-meter-header">
+              <span class="zone-meter-label">Forehead</span>
+              <span class="zone-meter-value" id="meter-val-forehead">0%</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="meter-fill-forehead"></div></div>
+          </button>
+
+          <button type="button" class="zone-meter-btn" id="meter-row-leye" onclick="pumpZone('leye')">
+            <div class="zone-meter-header">
+              <span class="zone-meter-label">L Eye</span>
+              <span class="zone-meter-value" id="meter-val-leye">0%</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="meter-fill-leye"></div></div>
+          </button>
+
+          <button type="button" class="zone-meter-btn" id="meter-row-reye" onclick="pumpZone('reye')">
+            <div class="zone-meter-header">
+              <span class="zone-meter-label">R Eye</span>
+              <span class="zone-meter-value" id="meter-val-reye">0%</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="meter-fill-reye"></div></div>
+          </button>
+
+          <button type="button" class="zone-meter-btn" id="meter-row-lpanda" onclick="pumpZone('lpanda')">
+            <div class="zone-meter-header">
+              <span class="zone-meter-label">Panda L</span>
+              <span class="zone-meter-value" id="meter-val-lpanda">0%</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="meter-fill-lpanda"></div></div>
+          </button>
+
+          <button type="button" class="zone-meter-btn" id="meter-row-rpanda" onclick="pumpZone('rpanda')">
+            <div class="zone-meter-header">
+              <span class="zone-meter-label">Panda R</span>
+              <span class="zone-meter-value" id="meter-val-rpanda">0%</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="meter-fill-rpanda"></div></div>
+          </button>
+
+          <button type="button" class="zone-meter-btn" id="meter-row-lcheek" onclick="pumpZone('lcheek')">
+            <div class="zone-meter-header">
+              <span class="zone-meter-label">L Cheek</span>
+              <span class="zone-meter-value" id="meter-val-lcheek">0%</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="meter-fill-lcheek"></div></div>
+          </button>
+
+          <button type="button" class="zone-meter-btn" id="meter-row-rcheek" onclick="pumpZone('rcheek')">
+            <div class="zone-meter-header">
+              <span class="zone-meter-label">R Cheek</span>
+              <span class="zone-meter-value" id="meter-val-rcheek">0%</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="meter-fill-rcheek"></div></div>
+          </button>
+
+          <button type="button" class="zone-meter-btn" id="meter-row-ljaw" onclick="pumpZone('ljaw')">
+            <div class="zone-meter-header">
+              <span class="zone-meter-label">Jaw L</span>
+              <span class="zone-meter-value" id="meter-val-ljaw">0%</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="meter-fill-ljaw"></div></div>
+          </button>
+
+          <button type="button" class="zone-meter-btn" id="meter-row-rjaw" onclick="pumpZone('rjaw')">
+            <div class="zone-meter-header">
+              <span class="zone-meter-label">Jaw R</span>
+              <span class="zone-meter-value" id="meter-val-rjaw">0%</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="meter-fill-rjaw"></div></div>
+          </button>
+
+          <button type="button" class="zone-meter-btn" id="meter-row-neck" onclick="pumpZone('neck')">
+            <div class="zone-meter-header">
+              <span class="zone-meter-label">Neck</span>
+              <span class="zone-meter-value" id="meter-val-neck">0%</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="meter-fill-neck"></div></div>
+          </button>
+        </div>
+      </div>
+
+      <div class="neon-panel is-cyan streamer-panel">
+        <div class="streamer-header">
+          <div>
+            <h2 class="section-heading">Create-Code Streamer</h2>
+            <p class="section-sub">Real-time muscle &amp; brain-code telemetry log</p>
+          </div>
+          <button type="button" class="btn-neon is-cyan" onclick="clearCodeStream()">Clear Log</button>
+        </div>
+
+        <div class="code-stream" id="codeStream" role="log" aria-live="polite" aria-label="Create-Code Telemetry Stream"></div>
+
+        <form class="command-form" onsubmit="submitCustomCommand(event)">
+          <div class="input-group">
+            <label class="input-label" for="custom-command-input">Dispatch Brain-Code Cue</label>
+            <input
+              type="text"
+              id="custom-command-input"
+              class="neon-input"
+              maxlength="80"
+              placeholder="e.g. LIFT_RIGHT_ARM_UP"
+            />
+          </div>
+          <button type="submit" class="btn-neon">Emit Cue</button>
+        </form>
+        <p class="inline-feedback" id="command-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span class="footer-brand">EVELUST · The Forever Woman Protocol</span>
+      <span>Audio source: “Lift - Right - Arm - Up” by David Gomadza (SoundCloud, # Brain Decoding, Apr 1, 2023)</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const ZONES = {
+      forehead: {
+        label: `Forehead`,
+        desc: `Upper cranial reserve zone. Receives initial lift tension from Step 01 and final distribution during Step 03.`,
+        svgPctId: `svg-pct-forehead`
+      },
+      leye: {
+        label: `L Eye`,
+        desc: `Left orbital perimeter. Activated primarily during Step 03 deep-breath absorption or direct zone targeting.`,
+        svgPctId: `svg-pct-leye`
+      },
+      reye: {
+        label: `R Eye`,
+        desc: `Right orbital perimeter. Activated primarily during Step 03 deep-breath absorption or direct zone targeting.`,
+        svgPctId: `svg-pct-reye`
+      },
+      lpanda: {
+        label: `Panda L`,
+        desc: `Left under-eye crescent zone. Balances gentle upward fluid routing during the relaxation phase.`,
+        svgPctId: null
+      },
+      rpanda: {
+        label: `Panda R`,
+        desc: `Right under-eye crescent zone. Balances gentle upward fluid routing during the relaxation phase.`,
+        svgPctId: null
+      },
+      lcheek: {
+        label: `L Cheek`,
+        desc: `Left mid-face cheek reservoir. Engaged across Step 02 grounding tension and Step 03 distribution.`,
+        svgPctId: `svg-pct-lcheek`
+      },
+      rcheek: {
+        label: `R Cheek`,
+        desc: `Right mid-face cheek reservoir. Engaged across Step 02 grounding tension and Step 03 distribution.`,
+        svgPctId: `svg-pct-rcheek`
+      },
+      ljaw: {
+        label: `Jaw L`,
+        desc: `Left mandibular anchor line. Connects cervical elongation from Step 01 to facial cheek reserves.`,
+        svgPctId: null
+      },
+      rjaw: {
+        label: `Jaw R`,
+        desc: `Right mandibular anchor line. Connects cervical elongation from Step 01 to facial cheek reserves.`,
+        svgPctId: null
+      },
+      neck: {
+        label: `Neck`,
+        desc: `Primary cervical conduit. Initiates upward vector during tip-toe lift (Step 01) and shoulder-drop tension (Step 02).`,
+        svgPctId: `svg-pct-neck`
+      }
+    };
+
+    const STEP_ROUTES = {
+      1: {
+        title: `Lift & Elongate`,
+        command: `CREATE_CODE.STEP_01(TIP_TOE_LIFT, CHIN_ELEVATE)`,
+        zones: { neck: 22, ljaw: 18, rjaw: 18, forehead: 14 }
+      },
+      2: {
+        title: `Ground & Tense`,
+        command: `CREATE_CODE.STEP_02(HEEL_GROUND, SHOULDER_DROP, NECK_TENSE)`,
+        zones: { neck: 20, ljaw: 16, rjaw: 16, lcheek: 18, rcheek: 18 }
+      },
+      3: {
+        title: `Relax & Absorb`,
+        command: `CREATE_CODE.STEP_03(DEEP_BREATH, COLLAGEN_DISTRIBUTE)`,
+        zones: { leye: 22, reye: 22, lpanda: 24, rpanda: 24, lcheek: 16, rcheek: 16, forehead: 16 }
+      }
+    };
+
+    const ZONE_KEYS = Object.keys(ZONES);
+
+    const DEFAULT_STATE = {
+      saturation: {
+        forehead: 0, leye: 0, reye: 0, lpanda: 0, rpanda: 0,
+        lcheek: 0, rcheek: 0, ljaw: 0, rjaw: 0, neck: 0
+      },
+      selectedZone: `forehead`,
+      completedSteps: [],
+      totalPumps: 0,
+      totalCycles: 0,
+      logs: [
+        { ts: `00:00:00`, type: `cmd`, text: `> System initialized. Evelust Collagen Pumps ready.` },
+        { ts: `00:00:01`, type: `status`, text: `> Waiting for muscle input or Brain Code audio sync...` }
+      ]
+    };
+
+    let appState = structuredClone(DEFAULT_STATE);
+    let holdTimers = {};
+    let holdTriggered = {};
+    let cycleRunning = false;
+    let cueInterval = null;
+    let cueSecondsLeft = 32;
+    let audioCtx = null;
+
+    function getTimeStamp() {
+      const now = new Date();
+      const pad = function(n) { return String(n).padStart(2, `0`); };
+      return `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    }
+
+    function appendLog(type, text) {
+      const entry = { ts: getTimeStamp(), type: type, text: text };
+      appState.logs.push(entry);
+      if (appState.logs.length > 80) {
+        appState.logs = appState.logs.slice(-80);
+      }
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const stream = document.getElementById(`codeStream`);
+      if (!stream) return;
+      stream.innerHTML = ``;
+      appState.logs.forEach(function(item) {
+        const line = document.createElement(`div`);
+        line.className = `code-line`;
+
+        const tsSpan = document.createElement(`span`);
+        tsSpan.className = `code-ts`;
+        tsSpan.textContent = `[${item.ts}]`;
+
+        const msgSpan = document.createElement(`span`);
+        if (item.type === `status`) {
+          msgSpan.className = `code-status`;
+        } else if (item.type === `alert`) {
+          msgSpan.className = `code-alert`;
+        } else {
+          msgSpan.className = `code-cmd`;
+        }
+        msgSpan.textContent = item.text;
+
+        line.appendChild(tsSpan);
+        line.appendChild(msgSpan);
+        stream.appendChild(line);
+      });
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    function computeOverallSaturation() {
+      const sum = ZONE_KEYS.reduce(function(acc, key) {
+        return acc + (Number(appState.saturation[key]) || 0);
+      }, 0);
+      return Math.round(sum / ZONE_KEYS.length);
+    }
+
+    function countSaturatedZones() {
+      return ZONE_KEYS.filter(function(key) {
+        return (Number(appState.saturation[key]) || 0) >= 80;
+      }).length;
+    }
+
+    function updateUI() {
+      const overall = computeOverallSaturation();
+      const saturatedCount = countSaturatedZones();
+
+      const totalSatEl = document.getElementById(`total-saturation`);
+      if (totalSatEl) totalSatEl.textContent = `${overall}%`;
+
+      const totalPumpsEl = document.getElementById(`total-pumps`);
+      if (totalPumpsEl) totalPumpsEl.textContent = String(appState.totalPumps);
+
+      const totalCyclesEl = document.getElementById(`total-cycles`);
+      if (totalCyclesEl) totalCyclesEl.textContent = String(appState.totalCycles);
+
+      const masterLabel = document.getElementById(`master-bar-label`);
+      if (masterLabel) masterLabel.textContent = `${overall}% / 100%`;
+
+      const masterBar = document.getElementById(`master-bar-fill`);
+      if (masterBar) masterBar.style.transform = `scaleX(${overall / 100})`;
+
+      const masterProgress = document.getElementById(`master-progressbar`);
+      if (masterProgress) masterProgress.setAttribute(`aria-valuenow`, String(overall));
+
+      const statusProtocol = document.getElementById(`status-protocol`);
+      if (statusProtocol) {
+        statusProtocol.textContent = overall >= 80
+          ? `Protocol: Saturated`
+          : (appState.totalPumps > 0 ? `Protocol: Active` : `Protocol: Ready`);
+      }
+
+      const statusZones = document.getElementById(`status-zones`);
+      if (statusZones) statusZones.textContent = `Saturated Zones: ${saturatedCount} / 10`;
+
+      const statusCycle = document.getElementById(`status-cycle`);
+      if (statusCycle) statusCycle.textContent = `Cycle Step: ${appState.completedSteps.length} / 3`;
+
+      ZONE_KEYS.forEach(function(key) {
+        const val = Math.min(100, Math.max(0, Number(appState.saturation[key]) || 0));
+
+        const meterVal = document.getElementById(`meter-val-${key}`);
+        if (meterVal) meterVal.textContent = `${val}%`;
+
+        const meterFill = document.getElementById(`meter-fill-${key}`);
+        if (meterFill) {
+          meterFill.style.transform = `scaleX(${val / 100})`;
+          if (val >= 75) {
+            meterFill.classList.add(`is-primary`);
+          } else {
+            meterFill.classList.remove(`is-primary`);
+          }
+        }
+
+        const meterRow = document.getElementById(`meter-row-${key}`);
+        if (meterRow) {
+          meterRow.classList.toggle(`is-selected`, appState.selectedZone === key);
+        }
+
+        const svgZone = document.getElementById(`zone-${key}`);
+        if (svgZone) {
+          svgZone.classList.toggle(`is-selected`, appState.selectedZone === key);
+          svgZone.style.fillOpacity = String(0.35 + (val / 100) * 0.65);
+        }
+
+        const svgPctId = ZONES[key].svgPctId;
+        if (svgPctId) {
+          const svgPct = document.getElementById(svgPctId);
+          if (svgPct) svgPct.textContent = `${val}%`;
+        }
+
+        const chip = document.getElementById(`chip-${key}`);
+        if (chip) {
+          chip.classList.toggle(`is-active`, appState.selectedZone === key);
+        }
+      });
+
+      const activeKey = appState.selectedZone in ZONES ? appState.selectedZone : `forehead`;
+      const activeMeta = ZONES[activeKey];
+      const activeVal = appState.saturation[activeKey] || 0;
+
+      const insName = document.getElementById(`inspector-name`);
+      if (insName) insName.textContent = activeMeta.label;
+
+      const insPct = document.getElementById(`inspector-pct`);
+      if (insPct) insPct.textContent = `${activeVal}%`;
+
+      const insBar = document.getElementById(`inspector-bar`);
+      if (insBar) {
+        insBar.style.transform = `scaleX(${activeVal / 100})`;
+        insBar.classList.toggle(`is-primary`, activeVal >= 75);
+      }
+
+      const insDesc = document.getElementById(`inspector-desc`);
+      if (insDesc) insDesc.textContent = activeMeta.desc;
+
+      [1, 2, 3].forEach(function(stepNum) {
+        const card = document.getElementById(`step-card-${stepNum}`);
+        const badge = document.getElementById(`step-badge-${stepNum}`);
+        const isDone = appState.completedSteps.includes(stepNum);
+        if (card) card.classList.toggle(`is-completed`, isDone);
+        if (badge) badge.textContent = isDone ? `Completed` : `Standby`;
+      });
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback in standalone preview without shim host
+        }
+      }
+    }
+
+    function flashZone(zoneKey) {
+      const svgZone = document.getElementById(`zone-${zoneKey}`);
+      if (!svgZone) return;
+      svgZone.classList.add(`is-pumping`);
+      setTimeout(function() {
+        svgZone.classList.remove(`is-pumping`);
+      }, 360);
+    }
+
+    function selectZone(zoneKey) {
+      if (!(zoneKey in ZONES)) return;
+      appState.selectedZone = zoneKey;
+      updateUI();
+      persistState();
+    }
+
+    function pumpZone(zoneKey) {
+      if (!(zoneKey in ZONES)) return;
+      appState.selectedZone = zoneKey;
+      const prev = appState.saturation[zoneKey] || 0;
+      const next = Math.min(100, prev + 15);
+      appState.saturation[zoneKey] = next;
+      appState.totalPumps += 1;
+
+      flashZone(zoneKey);
+      playResonanceBeep(440 + next * 2, 0.08);
+      appendLog(`cmd`, `> ZONE_PUMP[${zoneKey.toUpperCase()}] saturation -> ${next}%`);
+      updateUI();
+      persistState();
+    }
+
+    function handleZoneKey(event, zoneKey) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        pumpZone(zoneKey);
+      }
+    }
+
+    function pumpSelectedZone() {
+      pumpZone(appState.selectedZone || `forehead`);
+    }
+
+    function boostAllZones() {
+      ZONE_KEYS.forEach(function(key) {
+        appState.saturation[key] = Math.min(100, (appState.saturation[key] || 0) + 10);
+        flashZone(key);
+      });
+      appState.totalPumps += 1;
+      playResonanceBeep(528, 0.12);
+      appendLog(`status`, `> GLOBAL_RESERVE_PULSE(+10%) applied across all 10 facial & neck zones.`);
+      updateUI();
+      persistState();
+    }
+
+    function triggerPump(stepNum) {
+      if (holdTriggered[stepNum]) {
+        holdTriggered[stepNum] = false;
+        return;
+      }
+      executeStep(stepNum);
+    }
+
+    function startHold(stepNum) {
+      cancelHold(stepNum);
+      holdTriggered[stepNum] = false;
+      const fill = document.getElementById(`hold-fill-${stepNum}`);
+      const card = document.getElementById(`step-card-${stepNum}`);
+      if (card) card.classList.add(`is-active`);
+      let progress = 0;
+      holdTimers[stepNum] = setInterval(function() {
+        progress += 12;
+        if (fill) fill.style.transform = `scaleX(${Math.min(1, progress / 100)})`;
+        if (progress >= 100) {
+          cancelHold(stepNum);
+          holdTriggered[stepNum] = true;
+          executeStep(stepNum);
+        }
+      }, 50);
+    }
+
+    function endHold(stepNum) {
+      cancelHold(stepNum);
+    }
+
+    function cancelHold(stepNum) {
+      if (holdTimers[stepNum]) {
+        clearInterval(holdTimers[stepNum]);
+        holdTimers[stepNum] = null;
+      }
+      const fill = document.getElementById(`hold-fill-${stepNum}`);
+      if (fill) fill.style.transform = `scaleX(0)`;
+      const card = document.getElementById(`step-card-${stepNum}`);
+      if (card) card.classList.remove(`is-active`);
+    }
+
+    function executeStep(stepNum) {
+      const step = STEP_ROUTES[stepNum];
+      if (!step) return;
+
+      Object.keys(step.zones).forEach(function(zoneKey) {
+        const delta = step.zones[zoneKey];
+        appState.saturation[zoneKey] = Math.min(100, (appState.saturation[zoneKey] || 0) + delta);
+        flashZone(zoneKey);
+      });
+
+      appState.totalPumps += 1;
+      if (!appState.completedSteps.includes(stepNum)) {
+        appState.completedSteps.push(stepNum);
+      }
+
+      appendLog(`cmd`, `> ${step.command}`);
+      playResonanceBeep(330 + stepNum * 110, 0.14);
+
+      if (appState.completedSteps.length === 3) {
+        appState.totalCycles += 1;
+        appState.completedSteps = [];
+        appendLog(`alert`, `> CYCLE_COMPLETE (#${appState.totalCycles}): Collagen utilities distributed to facial reserves.`);
+        setFeedback(`session-feedback`, `Full 3-step cycle #${appState.totalCycles} completed.`, false);
+      } else {
+        setFeedback(`session-feedback`, `Step 0${stepNum} (${step.title}) executed.`, false);
+      }
+
+      updateUI();
+      persistState();
+    }
+
+    function runFullCycle() {
+      if (cycleRunning) return;
+      cycleRunning = true;
+      const btn = document.getElementById(`btn-run-cycle`);
+      if (btn) btn.disabled = true;
+
+      setFeedback(`session-feedback`, `Executing guided 3-step sequence…`, false);
+      appState.completedSteps = [];
+      updateUI();
+
+      [1, 2, 3].forEach(function(stepNum, idx) {
+        setTimeout(function() {
+          executeStep(stepNum);
+          if (stepNum === 3) {
+            cycleRunning = false;
+            if (btn) btn.disabled = false;
+          }
+        }, idx * 550);
+      });
+    }
+
+    function playResonanceBeep(freq, duration) {
+      try {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = `sine`;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (err) {
+        // Audio feedback is optional
+      }
+    }
+
+    function toggleCueTimer() {
+      const btnLabel = document.getElementById(`btn-cue-timer-label`);
+      const readout = document.getElementById(`cue-timer-readout`);
+
+      if (cueInterval) {
+        clearInterval(cueInterval);
+        cueInterval = null;
+        cueSecondsLeft = 32;
+        if (btnLabel) btnLabel.textContent = `Start 32s Pacing Cue`;
+        if (readout) readout.textContent = `SYNC TIMER: 00:32 READY`;
+        appendLog(`status`, `> Audio pacing cue stopped.`);
+        return;
+      }
+
+      cueSecondsLeft = 32;
+      playResonanceBeep(432, 0.15);
+      appendLog(`cmd`, `> BRAIN_CODE_SYNC(LIFT_RIGHT_ARM_UP, 32s) started.`);
+      if (btnLabel) btnLabel.textContent = `Stop Pacing Cue`;
+      if (readout) readout.textContent = `SYNC TIMER: 00:32 ACTIVE`;
+
+      cueInterval = setInterval(function() {
+        cueSecondsLeft -= 1;
+        if (cueSecondsLeft <= 0) {
+          clearInterval(cueInterval);
+          cueInterval = null;
+          cueSecondsLeft = 32;
+          playResonanceBeep(648, 0.2);
+          if (btnLabel) btnLabel.textContent = `Start 32s Pacing Cue`;
+          if (readout) readout.textContent = `SYNC TIMER: 00:32 COMPLETE`;
+          appendLog(`alert`, `> BRAIN_CODE_SYNC(32s) cycle finished.`);
+          return;
+        }
+        if (cueSecondsLeft === 21 || cueSecondsLeft === 10) {
+          playResonanceBeep(528, 0.1);
+        }
+        const pad = String(cueSecondsLeft).padStart(2, `0`);
+        if (readout) readout.textContent = `SYNC TIMER: 00:${pad} ACTIVE`;
+      }, 1000);
+    }
+
+    function submitCustomCommand(event) {
+      event.preventDefault();
+      const input = document.getElementById(`custom-command-input`);
+      if (!input) return;
+      const raw = input.value.trim();
+      if (!raw) {
+        setFeedback(`command-feedback`, `Enter a Brain-Code or muscle cue before emitting.`, true);
+        return;
+      }
+      const sanitized = raw.toUpperCase().replace(/[^A-Z0-9_.\-\s]/g, ``).slice(0, 64);
+      if (!sanitized) {
+        setFeedback(`command-feedback`, `Use alphanumeric characters, underscores, or hyphens.`, true);
+        return;
+      }
+      appendLog(`cmd`, `> USER_CUE: ${sanitized}`);
+      input.value = ``;
+      setFeedback(`command-feedback`, `Cue dispatched to telemetry stream.`, false);
+      persistState();
+    }
+
+    function clearCodeStream() {
+      appState.logs = [
+        { ts: getTimeStamp(), type: `status`, text: `> Telemetry buffer cleared. Waiting for muscle input...` }
+      ];
+      renderLogs();
+      persistState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      const btnLabel = document.getElementById(`btn-reset-label`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        if (btnLabel) btnLabel.textContent = `Click Again to Confirm Reset`;
+        setFeedback(`session-feedback`, `Press Reset again to clear all zone saturation values.`, false);
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`is-armed`);
+            if (btnLabel) btnLabel.textContent = `Reset Collagen Pumps`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`is-armed`);
+      if (btnLabel) btnLabel.textContent = `Reset Collagen Pumps`;
+
+      appState = structuredClone(DEFAULT_STATE);
+      appState.logs = [
+        { ts: getTimeStamp(), type: `alert`, text: `> RESET_ALL: Collagen pumps zeroed. Ready for fresh session.` }
+      ];
+      setFeedback(`session-feedback`, `All 10 facial & neck zones reset to 0%.`, false);
+      renderLogs();
+      updateUI();
+      persistState();
+    }
+
+    function exportSessionLog() {
+      const lines = [
+        `EVELUST | Collagen Pumps — The Forever Woman Protocol`,
+        `Exported: ${new Date().toISOString()}`,
+        `Overall Saturation: ${computeOverallSaturation()}%`,
+        `Total Pumps: ${appState.totalPumps} | Completed Cycles: ${appState.totalCycles}`,
+        ``,
+        `Zone Saturation:`,
+        ...ZONE_KEYS.map(function(k) {
+          return `- ${ZONES[k].label}: ${appState.saturation[k] || 0}%`;
+        }),
+        ``,
+        `Create-Code Stream:`
+      ].concat(appState.logs.map(function(l) {
+        return `[${l.ts}] ${l.text}`;
+      }));
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `evelust-collagen-pumps-log.txt`
+        });
+        setFeedback(`session-feedback`, `Session log exported as evelust-collagen-pumps-log.txt.`, false);
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `evelust-collagen-pumps-log.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+        setFeedback(`session-feedback`, `Session log downloaded.`, false);
+      }
+    }
+
+    function setFeedback(elId, msg, isError) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.toggle(`is-error`, Boolean(isError));
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.saturation && typeof saved.saturation === `object`) {
+        ZONE_KEYS.forEach(function(k) {
+          const val = Number(saved.saturation[k]);
+          if (Number.isFinite(val)) {
+            appState.saturation[k] = Math.min(100, Math.max(0, Math.round(val)));
+          }
+        });
+      }
+      if (typeof saved.selectedZone === `string` && saved.selectedZone in ZONES) {
+        appState.selectedZone = saved.selectedZone;
+      }
+      if (Array.isArray(saved.completedSteps)) {
+        appState.completedSteps = saved.completedSteps.filter(function(n) {
+          return n === 1 || n === 2 || n === 3;
+        });
+      }
+      if (Number.isFinite(Number(saved.totalPumps))) {
+        appState.totalPumps = Math.max(0, Math.round(Number(saved.totalPumps)));
+      }
+      if (Number.isFinite(Number(saved.totalCycles))) {
+        appState.totalCycles = Math.max(0, Math.round(Number(saved.totalCycles)));
+      }
+      if (Array.isArray(saved.logs) && saved.logs.length > 0) {
+        appState.logs = saved.logs.slice(-80);
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const savedState = await window.notebookAppApi.getAppState();
+          if (savedState) {
+            restoreFromState(savedState);
+          }
+        } catch (err) {
+          // Continue with clean default state
+        }
+      }
+
+      renderLogs();
+      updateUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
